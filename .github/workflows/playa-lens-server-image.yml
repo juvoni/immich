@@ -75,6 +75,7 @@ jobs:
           format: table
           severity: CRITICAL,HIGH
           ignore-unfixed: true
+          trivyignores: .github/playa-lens-trivyignore.yaml
           exit-code: 1
 
       - name: Attest server image provenance

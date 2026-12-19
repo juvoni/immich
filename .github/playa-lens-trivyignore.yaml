@@ -1,0 +1,78 @@
+# Reviewed, time-bounded Trivy exceptions for the Playa Lens Immich v4.0.0 candidate image.
+# Scoped exclusively to upstream FUTO Backups' bundled /usr/local/bin/restic binary
+# (ghcr.io/futo-org/restic:0.19.1-futo.3, built with Go 1.27.3).
+# Playa Lens does not enable FUTO Backups; production backups run host-side via scripts/backup.sh.
+# Any CRITICAL finding anywhere, or any HIGH finding outside /usr/local/bin/restic, remains blocking.
+vulnerabilities:
+  - id: CVE-2026-116591
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-63209
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-56854
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-39821
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-46600
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-78661
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-78669
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97044
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97047
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-56851
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-56852
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-84304
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-84445
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: GHSA-hrxh-6v49-42gf
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97048
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97049
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97050
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
+  - id: CVE-2026-97053
+    paths: ["usr/local/bin/restic"]
+    expired_at: 2027-03-19
+    statement: Unused FUTO Backups restic binary; revisit when upstream updates futo-org/restic.
