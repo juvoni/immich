@@ -1,6 +1,8 @@
 <script lang="ts">
   import ActionMenuItem from '#lib/components/ActionMenuItem.svelte';
   import LoadingDots from '#lib/components/LoadingDots.svelte';
+  import PlayaLensSimilarMediaAction from '#lib/components/asset-viewer/actions/PlayaLensSimilarMediaAction.svelte';
+  import PlayaLensSocialInboxAction from '#lib/components/asset-viewer/actions/PlayaLensSocialInboxAction.svelte';
   import ButtonContextMenu from '#lib/components/shared-components/context-menu/ButtonContextMenu.svelte';
   import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
@@ -106,6 +108,12 @@
     <ActionButton action={Actions.Info} />
     <ActionButton action={Actions.Favorite} />
     <ActionButton action={Actions.Unfavorite} />
+
+    {#if !sharedLink}
+      <PlayaLensSocialInboxAction {asset} menuItem={false} />
+      <PlayaLensSimilarMediaAction {asset} menuItem={false} />
+    {/if}
+
     <ActionButton action={Actions.Edit} />
     <ActionButton action={Actions.Trash} />
     <ActionButton action={Actions.PermanentlyDelete} />
@@ -119,6 +127,8 @@
         <ActionMenuItem action={Actions.Restore} />
 
         <ActionMenuItem action={Actions.AddToAlbum} />
+        <PlayaLensSocialInboxAction {asset} />
+        <PlayaLensSimilarMediaAction {asset} />
         <ActionMenuItem action={Actions.RemoveFromAlbum} />
 
         <ActionMenuItem action={StackActions.AddUploads} />

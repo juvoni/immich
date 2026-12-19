@@ -9,6 +9,7 @@
   import DeleteAssetsAction from '#lib/components/timeline/actions/DeleteAssetsAction.svelte';
   import DownloadAction from '#lib/components/timeline/actions/DownloadAction.svelte';
   import LinkLivePhotoAction from '#lib/components/timeline/actions/LinkLivePhotoAction.svelte';
+  import PlayaLensBulkSocialAction from '#lib/components/timeline/actions/PlayaLensBulkSocialAction.svelte';
   import SelectAllAction from '#lib/components/timeline/actions/SelectAllAction.svelte';
   import SetVisibilityAction from '#lib/components/timeline/actions/SetVisibilityAction.svelte';
   import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
@@ -100,6 +101,7 @@
     <ActionButton action={Actions.CreateSharedLink} />
     <SelectAllAction {timelineManager} assetInteraction={assetMultiSelectManager} />
     <ActionButton action={Actions.AddToAlbum} />
+    <PlayaLensBulkSocialAction />
 
     {#if assetMultiSelectManager.isAllUserOwned}
       <ActionButton action={Actions.Favorite} />
@@ -123,6 +125,7 @@
         <ActionMenuItem action={Actions.Archive} />
         <ActionMenuItem action={Actions.Unarchive} />
         <ActionMenuItem action={Actions.Tag} />
+        <PlayaLensBulkSocialAction menuItem />
         <DeleteAssetsAction
           menuItem
           onAssetDelete={(assetIds) => timelineManager.removeAssets(assetIds)}
@@ -136,6 +139,9 @@
       </ButtonContextMenu>
     {:else}
       <DownloadAction />
+      <ButtonContextMenu icon={mdiDotsVertical} title={$t('menu')}>
+        <PlayaLensBulkSocialAction menuItem />
+      </ButtonContextMenu>
     {/if}
   </AssetSelectControlBar>
 {/if}

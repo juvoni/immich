@@ -19,3 +19,14 @@ Immich monorepo: `server/` (NestJS API + job workers), `web/` (SvelteKit SPA), `
 
 - **Regenerate the API clients**: after any change to a server controller or DTO, run `mise //:open-api`. It rebuilds the server, rewrites the OpenAPI spec, regenerates the TypeScript SDK and the Dart client. The CI job "OpenAPI Clients" fails if this is stale. If a response field became required, the Dart client also needs a backward-compatibility patch in `open-api/patch`, checked by `flutter test test/openapi_patches_coverage.dart` (job "check-mobile-patches").
 - **Add a translation string**: add the key to `i18n/en.json`, then run `mise //:i18n:format-fix` so the file stays key-sorted (CI job "Test i18n" fails otherwise). For the mobile app also run `mise //mobile:translation`. Web keys are typed against `en.json`, so the key must exist before `tsc` passes.
+
+## Playa Lens Fork Overlay
+
+This fork (`juvoni/immich`, branch `playa-lens/v4.0.0-social-shell`) adds only a thin native web-shell layer for Playa Lens (`../playa-lens`).
+
+- Upstream Immich owns photo management, timeline, asset viewer, albums, upload, OCR, faces, CLIP, mobile backup, and auth.
+- Playa Lens planner and catalog state live in `../playa-lens` (`catalog-api`, `/social/*`, `/playa-lens/api/*`). Never move planner or catalog data into Immich's database.
+- Keep Playa Lens customizations localized and plainly named (`PlayaLens*`), using `#lib/*` imports with explicit extensions.
+- Helper client contracts live in edge-served `/static/pl-ext/social-inbox-client.js` (`window.__plSocial`) and `/static/pl-ext/similar-media-client.js` (`window.__plSimilar`), loaded from `web/src/app.html`.
+- Links to `/social/*` must force full-page navigation (`data-sveltekit-reload` or `location.assign(...)`).
+- Do not add `Co-Authored-By` lines.

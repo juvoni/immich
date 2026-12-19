@@ -9,8 +9,7 @@
     <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180.png" />
-    <link rel="preload" as="font" type="font/ttf" href="%app.font%" crossorigin="anonymous" />
-    <link rel="preload" as="font" type="font/ttf" href="%app.monofont%" crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href="%app.font%" crossorigin="anonymous" />
 
     <script>
       try {
@@ -62,19 +61,20 @@
 
       #stencil {
         --stencil-width: 150px;
-        display: flex;
-        width: var(--stencil-width);
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: calc(50vh - var(--stencil-width) / 2);
-        margin-bottom: 100vh;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: grid;
         place-items: center;
-        justify-content: center;
-        overflow: hidden;
+        pointer-events: none;
         visibility: hidden;
-        animation:
-          0s linear 0.3s forwards delayedVisibility,
-          loadspin 8s linear infinite;
+        animation: 0s linear 0.3s forwards delayedVisibility;
+      }
+
+      #stencil svg {
+        width: var(--stencil-width);
+        height: var(--stencil-width);
+        animation: loadspin 8s linear infinite;
       }
     </style>
     <link rel="stylesheet" href="/custom.css" />
@@ -139,5 +139,14 @@
       </svg>
     </div>
     <div>%sveltekit.body%</div>
+    <!--
+      Playa Lens: load shared helper clients from the same-origin /static
+      mount. They live here, not in an edge sub_filter, so the native fork works
+      identically in dev (nginx) and prod (Caddy has no HTML injection). The
+      thinned PlayaLens* components call these globals while API/data ownership
+      stays in catalog-api.
+    -->
+    <script defer src="/static/pl-ext/social-inbox-client.js"></script>
+    <script defer src="/static/pl-ext/similar-media-client.js"></script>
   </body>
 </html>
